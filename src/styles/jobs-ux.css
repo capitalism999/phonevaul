@@ -1,0 +1,172 @@
+/* Workline — стили, добавленные UX-доработкой экранов (screens.tsx).
+   Плоско: без обводок и линий, разделение только заливкой и отступами. */
+
+/* строка «заголовок слева — действие справа» */
+.jb-app .jb-ux-headrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.jb-app .jb-ux-headrow > :first-child {
+  min-width: 0;
+}
+
+.jb-app .jb-ux-headrow .jb-link {
+  align-self: center;
+  flex-shrink: 0;
+}
+
+/* счётчик на фильтре ленты */
+.jb-app .jb-ux-chipcount {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+/* короткое пустое состояние — строка-карточка списка */
+.jb-app .jb-ux-inline-empty {
+  padding: 16px;
+  font: 400 13px/18px var(--font-sans);
+  color: var(--jb-muted);
+}
+
+/* сворачиваемая группа «Набор закрыт» */
+.jb-app .jb-ux-collapse {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.jb-app .jb-ux-collapse:hover {
+  background: var(--jb-fill);
+}
+
+.jb-app .jb-ux-collapse__action {
+  flex-shrink: 0;
+  font: 600 13px/18px var(--font-sans);
+  color: var(--jb-blue-ink);
+}
+
+/* метка в шапке вакансии */
+.jb-app .jb-ux-tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font: 600 12px/1 var(--font-sans);
+}
+
+.jb-app .jb-ux-tag--muted {
+  background: var(--jb-fill-2);
+  color: var(--jb-muted);
+}
+
+/* верх плашки статуса: пилюля + дата */
+.jb-app .jb-ux-callout-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jb-app .jb-ux-nowrap {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--jb-text);
+}
+
+/* нижняя панель: подпись + кнопки столбиком */
+.jb-app .jb-ux-footstack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jb-app .jb-ux-footnote {
+  font: 500 12px/16px var(--font-sans);
+  color: var(--jb-muted);
+  text-align: center;
+}
+
+/* пара компактных кнопок в ряд */
+.jb-app .jb-ux-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* подсказка под полем: текст слева, счётчик справа */
+.jb-app .jb-ux-hintrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jb-app .jb-ux-counter {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--jb-ghost);
+}
+
+/* предпросмотр зарплаты так, как она будет в ленте */
+.jb-app .jb-ux-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 12px/16px var(--font-sans);
+}
+
+/* отклик на удалённую вакансию — не кликается */
+.jb-app .jb-ux-approw--gone {
+  cursor: default;
+}
+
+.jb-app .jb-ux-approw--gone:hover {
+  background: none;
+}
+
+.jb-app .jb-ux-approw--gone .jb-logo,
+.jb-app .jb-ux-approw--gone .jb-strong {
+  opacity: 0.55;
+}
+
+/* кандидат с отказом — приглушён */
+.jb-app .jb-ux-applicant--rejected .jb-avatar,
+.jb-app .jb-ux-applicant--rejected .jb-applicant__msg {
+  opacity: 0.6;
+}
+
+/* строка после решения по кандидату */
+.jb-app .jb-ux-decided {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jb-app .jb-ux-decided .jb-link {
+  align-self: center;
+  flex-shrink: 0;
+}
+
+/* крестик в шапке шторки */
+.jb-app .jb-sheet__head .jb-iconbtn {
+  flex-shrink: 0;
+  margin: -4px -8px 0 0;
+}
+
+/* кнопки с иконкой */
+.jb-app .jb-btn svg {
+  flex-shrink: 0;
+}

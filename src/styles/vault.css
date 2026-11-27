@@ -1,0 +1,628 @@
+/* ================= App shell ================= */
+.vault {
+  --safe-top: 44px;
+  position: relative;
+  width: var(--screen-w);
+  height: var(--screen-h);
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--r-screen);
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  user-select: none;
+}
+
+/* ================= Status bar ================= */
+.status-bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 154px;
+  padding: 12px 24px 10px;
+  pointer-events: none;
+}
+
+.status-bar__time,
+.status-bar__levels {
+  flex: 1 0 0;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-bar__time {
+  padding-top: 1.5px;
+  font: 590 17px/22px var(--font-system);
+  letter-spacing: -0.43px;
+  color: var(--c-text);
+}
+
+.status-bar__levels {
+  gap: 7px;
+  padding: 1px 1px 0 0;
+}
+
+/* ================= Screen layout ================= */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.screen--padded {
+  padding: calc(var(--safe-top) + 31px) var(--gutter) 20px;
+}
+
+.screen__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.screen__footer {
+  position: relative;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stack-8 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stack-12 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.accent {
+  color: var(--c-accent);
+}
+
+.glow {
+  position: absolute;
+  left: -272px;
+  top: -947px;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* ================= Screen header ================= */
+.screen-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 255px;
+}
+
+.screen-header__eyebrow {
+  color: var(--c-text-muted);
+}
+
+/* ================= Buttons ================= */
+.btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 50px;
+  flex-shrink: 0;
+  padding: 0 24px;
+  border-radius: var(--r-md);
+  transition: filter 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+}
+
+.btn--primary {
+  background: var(--c-accent);
+  color: #000;
+}
+
+.btn--secondary {
+  background: var(--c-surface-3);
+  color: var(--c-text);
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn:disabled {
+  cursor: default;
+}
+
+/* Неактивные состояния — отдельной заливкой, без «грязной» прозрачности */
+.btn--primary:disabled {
+  background: var(--c-accent-bg);
+  color: var(--c-accent-disabled);
+}
+
+.btn--secondary:disabled {
+  color: var(--c-text-muted);
+}
+
+/* Выполненное действие (например, записка сохранена) */
+.btn--done,
+.btn--done:disabled {
+  background: var(--c-success-bg);
+  color: var(--c-success);
+}
+
+/* Действие не удалось */
+.btn--failed,
+.btn--failed:disabled {
+  background: var(--c-danger-bg);
+  color: var(--c-danger);
+}
+
+/* Кнопка внутри карточки: радиус не больше, чем у самой карточки */
+.card .btn {
+  border-radius: var(--r-xs);
+}
+
+/* ================= Cards ================= */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r-xs);
+  background: var(--c-surface-2);
+}
+
+.address-full {
+  color: var(--c-text);
+  word-break: break-all;
+  user-select: text;
+}
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r-xs);
+}
+
+.notice--warning {
+  background: var(--c-warning-bg);
+  color: var(--c-warning);
+  font: 500 14px/normal var(--font-sans);
+}
+
+/* ================= Seed words ================= */
+.word-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r-xs);
+  background: var(--c-surface);
+}
+
+.word-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: var(--r-xs);
+  font: 600 14px/18px var(--font-mono);
+  white-space: nowrap;
+  text-align: left;
+  color: var(--c-text);
+}
+
+.word-chip__num {
+  color: var(--c-accent);
+}
+
+.word-chip--static {
+  background: var(--c-bg);
+}
+
+/* ================= Home ================= */
+.home {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: calc(var(--safe-top) + 16px) var(--gutter) 16px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.home::-webkit-scrollbar {
+  display: none;
+}
+
+.home > * {
+  flex-shrink: 0;
+}
+
+.home__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.address-pill {
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r-pill);
+  background: var(--c-pill);
+  color: var(--c-text);
+  transition: background-color 0.15s ease;
+}
+
+.address-pill:hover {
+  background: var(--c-surface);
+}
+
+.address-pill--copied,
+.address-pill--copied:hover {
+  background: var(--c-success-bg);
+  color: var(--c-success);
+}
+
+.address-pill--failed,
+.address-pill--failed:hover {
+  background: var(--c-danger-bg);
+  color: var(--c-danger);
+}
+
+
+.balance {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.balance__label {
+  font: 700 16px/normal var(--font-sans);
+  letter-spacing: -0.32px;
+  color: var(--c-text-muted);
+}
+
+.balance__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.balance__value {
+  font-size: 36px;
+  letter-spacing: -0.72px;
+  color: var(--c-text);
+}
+
+.balance__row--md .balance__value {
+  font-size: 28px;
+}
+
+.balance__row--md .balance__currency {
+  font-size: 20px;
+}
+
+.balance__row--sm .balance__value {
+  font-size: 24px;
+}
+
+.balance__row--sm .balance__currency {
+  font-size: 18px;
+}
+
+.balance__currency {
+  font-size: 24px;
+  letter-spacing: -0.48px;
+  color: var(--c-text-dim);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action {
+  flex: 1 0 0;
+  min-width: 0;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--c-ghost-fill);
+  color: var(--c-text);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, filter 0.15s ease, transform 0.1s ease;
+}
+
+.action:hover {
+  background: var(--c-ghost-fill-hover);
+}
+
+.action:active {
+  transform: scale(0.97);
+}
+
+.action--accent,
+.action--accent:hover {
+  background: var(--c-accent);
+  color: #000;
+}
+
+.action--accent:hover {
+  filter: brightness(1.08);
+}
+
+/* Лимиты */
+.limit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.limit__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+.limit__label {
+  font: 700 14px/normal var(--font-alt);
+  letter-spacing: -0.28px;
+  color: var(--c-text-muted);
+}
+
+.limit__track {
+  height: 5px;
+  border-radius: var(--r-pill);
+  background: var(--c-track);
+  overflow: hidden;
+}
+
+.limit__fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--c-accent);
+  transition: width 0.4s ease;
+}
+
+/* Лимит исчерпан */
+.limit__fill--full {
+  background: var(--c-warning);
+}
+
+.limit__value--full {
+  color: var(--c-warning);
+}
+
+/* История */
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.history__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.history__title {
+  font: 700 18px/normal var(--font-sans);
+  letter-spacing: -0.36px;
+}
+
+.history__all {
+  font: 700 14px/normal var(--font-alt);
+  letter-spacing: -0.28px;
+  color: var(--c-accent);
+  /* увеличенная зона клика без сдвига вёрстки */
+  padding: 8px;
+  margin: -8px;
+  transition: color 0.15s ease;
+}
+
+.history__all:hover {
+  color: var(--c-text);
+}
+
+.history__empty {
+  color: var(--c-text-muted);
+}
+
+.history__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tx {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tx__main {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-width: 0;
+}
+
+.tx__icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+}
+
+.tx__icon--received {
+  background: var(--c-success-bg);
+}
+
+.tx__icon--sent {
+  background: var(--c-surface);
+}
+
+.tx__icon--sent img {
+  transform: rotate(180deg);
+}
+
+.tx__icon--purchase {
+  background: var(--c-accent-bg);
+}
+
+.tx__text,
+.tx__side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.tx__text {
+  min-width: 0;
+}
+
+.tx__side {
+  flex-shrink: 0;
+  align-items: flex-end;
+}
+
+.tx__title {
+  font: 600 16px/normal var(--font-sans);
+  letter-spacing: -0.32px;
+}
+
+.tx__sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--c-text-muted);
+}
+
+.tx__cur {
+  font-size: 12px;
+  color: var(--c-text-dim);
+}
+
+.tx__amount {
+  font: 500 16px/normal var(--font-mono);
+}
+
+.tx__amount--received {
+  color: var(--c-success);
+}
+
+.tx__amount--sent {
+  color: var(--c-text);
+}
+
+.tx__amount--purchase {
+  color: var(--c-accent);
+}
+
+/* ================= App icon ================= */
+.app-icon {
+  position: relative;
+  overflow: hidden;
+  border-radius: 13.79%; /* 36 / 261 */
+  background: #000;
+}
+
+.app-icon__inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 261px;
+  height: 261px;
+  transform-origin: 0 0;
+}
+
+.app-icon__glow {
+  position: absolute;
+  left: -279px;
+  top: 53px;
+  max-width: none;
+}
+
+.app-icon__chest {
+  position: absolute;
+  left: 38px;
+  top: 38px;
+}
+
+/* ================= Animations ================= */
+/* :where — нулевая специфичность, чтобы не перебивать собственные анимации экранов */
+:where(.screen) > :where(:not(.glow)) {
+  animation: fade-in 0.25s ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}

@@ -1,0 +1,213 @@
+/* ================= Дев-оболочка телефона (только браузер) ================= */
+.dev-stage {
+  flex-direction: column;
+  gap: 18px;
+  background:
+    radial-gradient(60% 50% at 50% 40%, #1e1a2e 0%, transparent 70%),
+    #0e0e11;
+}
+
+.device {
+  padding: 11px;
+  border-radius: 36px;
+  background: linear-gradient(145deg, #2c2c31, #121214);
+  box-shadow:
+    0 0 0 1px #3a3a40,
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 2px #0a0a0b;
+}
+
+.device__screen {
+  position: relative;
+  width: var(--screen-w);
+  height: var(--screen-h);
+  overflow: hidden;
+  border-radius: var(--r-screen);
+  background: #000;
+  font-family: var(--font-sans);
+  user-select: none;
+  isolation: isolate;
+}
+
+.device__screen > .status-bar {
+  z-index: 30;
+}
+
+.dev-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 12px/1 var(--font-sans);
+  color: #77777d;
+}
+
+.dev-panel button {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #1d1b22;
+  color: var(--c-accent);
+  font: 600 12px/1 var(--font-sans);
+}
+
+.dev-panel button:hover {
+  background: #262330;
+}
+
+/* ================= Обои ================= */
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 45% at 15% 8%, rgba(108, 76, 235, 0.85) 0%, transparent 60%),
+    radial-gradient(60% 40% at 95% 38%, rgba(166, 150, 247, 0.55) 0%, transparent 62%),
+    radial-gradient(80% 50% at 10% 75%, rgba(40, 24, 110, 0.9) 0%, transparent 60%),
+    radial-gradient(70% 40% at 90% 100%, rgba(120, 60, 200, 0.6) 0%, transparent 60%),
+    #07060d;
+}
+
+.wallpaper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.35));
+}
+
+/* ================= Рабочий стол ================= */
+.springboard {
+  position: absolute;
+  inset: 0;
+  padding: 58px 18px 0;
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1), filter 0.4s ease;
+}
+
+.springboard--dimmed {
+  transform: scale(0.92);
+  filter: blur(6px) brightness(0.6);
+}
+
+.springboard__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 84px;
+  row-gap: 14px;
+}
+
+.sb-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.sb-icon {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.sb-icon .app-icon {
+  border-radius: 14px;
+}
+
+.sb-app:active .sb-icon {
+  transform: scale(0.9);
+  filter: brightness(0.8);
+}
+
+.sb-app__label {
+  max-width: 76px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 11px/14px var(--font-sans);
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ================= Окно приложения ================= */
+.phone-app {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  border-radius: var(--r-screen);
+  will-change: transform, opacity;
+}
+
+.phone-app--hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.home-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 40;
+  width: 180px;
+  height: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+}
+
+.home-indicator span {
+  width: 134px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.85);
+  transition: transform 0.15s ease;
+}
+
+.home-indicator:hover span {
+  transform: scaleX(1.06);
+}
+
+/* Иконка Shallot: логотип из Figma на почти чёрном фоне */
+.sb-icon__shallot {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0b;
+}
+
+/* Shallot 99 — терминальный значок */
+.sb-icon__retro {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #3dff6e;
+  font: 600 24px/1 'IBM Plex Mono', monospace;
+  text-shadow: 0 0 8px rgba(61, 255, 110, 0.6);
+}
+
+/* Workline — синий значок с портфелем */
+.sb-icon__jobs {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2f6fed;
+}
+
+/* светлое приложение открыто: статус-бар и полоска «домой» — тёмные */
+.device__screen--light > .status-bar,
+.device__screen--light > .home-indicator span {
+  filter: invert(1);
+}

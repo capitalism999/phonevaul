@@ -1,0 +1,134 @@
+/* ---------- Design tokens (из Figma: Los Santos Project → Мобильные приложения → Vault) ---------- */
+:root {
+  --c-bg: #0c0c0c;
+  --c-surface: #171717;
+  --c-surface-2: #19181c;
+  --c-surface-3: #1d1b22;
+  --c-surface-raised: #303030;
+  --c-surface-raised-hover: #3a3a3e;
+  --c-accent: #a696f7;
+  --c-accent-bg: #1d1a2d;
+  --c-accent-bg-strong: #29243f;
+  --c-accent-bg-hover: #312b4b;
+  --c-accent-disabled: rgba(166, 150, 247, 0.4);
+  --c-success: #66d84f;
+  --c-success-bg: #0d1d0a;
+  --c-warning: #ffe945;
+  --c-warning-bg: #1c1b18;
+  --c-danger: #ff6b6b;
+  --c-danger-bg: #1f1416;
+  --c-danger-bg-strong: #3a1f24;
+  --c-text: #ffffff;
+  --c-text-muted: #a2a2a6;
+  --c-text-dim: rgba(255, 255, 255, 0.6);
+  --c-text-ghost: rgba(255, 255, 255, 0.2);
+  --c-ghost-fill: rgba(255, 255, 255, 0.03);
+  --c-ghost-fill-hover: rgba(255, 255, 255, 0.06);
+  --c-track: rgba(255, 255, 255, 0.1);
+  --c-pill: rgba(23, 23, 23, 0.6);
+
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-alt: 'Manrope', 'Geist', sans-serif;
+  --font-system: -apple-system, 'SF Pro Text', 'Geist', system-ui, sans-serif;
+
+  --r-xs: 8px;
+  --r-md: 16px;
+  --r-screen: 24px;
+  --r-pill: 999px;
+
+  --screen-w: 360px;
+  --screen-h: 728px;
+  --gutter: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+p,
+h1,
+h2 {
+  margin: 0;
+}
+
+/* Плоский дизайн: никаких фокус-колец и обводок */
+button:focus,
+button:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: var(--c-accent-bg-strong);
+  color: var(--c-text);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+/* Dev-стенд: центрируем «телефон» в браузере. В FiveM контейнер телефона задаёт свой размер. */
+.dev-stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a2e;
+  padding: 24px;
+}
+
+/* ---------- Типографика ---------- */
+.t-title {
+  font: 700 24px/normal var(--font-sans);
+  letter-spacing: -0.48px;
+  color: var(--c-text);
+}
+
+.t-body {
+  font: 500 14px/normal var(--font-sans);
+  color: var(--c-text-muted);
+}
+
+.t-label {
+  font: 600 14px/18px var(--font-sans);
+  letter-spacing: -0.28px;
+}
+
+.t-mono {
+  font: 600 14px/normal var(--font-mono);
+}
+
+.t-mono-tight {
+  font: 600 14px/normal var(--font-mono);
+  letter-spacing: -0.28px;
+}
+
+.t-card-title {
+  font: 700 16px/normal var(--font-alt);
+  letter-spacing: -0.32px;
+  color: var(--c-text);
+}

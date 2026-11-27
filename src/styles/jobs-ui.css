@@ -1,0 +1,264 @@
+/* Workline — стили, добавленные доработкой компонентов (ui.tsx).
+   Плоско: без рамок, обводок и линий-разделителей — только заливка и отступы. */
+
+/* =========================================================
+   Карточка вакансии в ленте
+   ========================================================= */
+
+.jb-app .jb-jobcard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+  margin-top: 2px;
+}
+
+.jb-app .jb-jobcard__metaitem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* точка между районом и типом занятости */
+.jb-app .jb-jobcard__metaitem + .jb-jobcard__metaitem::before {
+  content: '·';
+  margin-right: 2px;
+  color: var(--jb-ghost);
+}
+
+.jb-app .jb-jobcard__metaitem svg {
+  flex-shrink: 0;
+  color: var(--jb-ghost);
+}
+
+.jb-app .jb-chip--applied {
+  background: var(--jb-blue-soft);
+  color: var(--jb-blue-ink);
+}
+
+.jb-app .jb-chip--invited {
+  background: var(--jb-blue);
+  color: #fff;
+}
+
+.jb-app .jb-chip--rejected {
+  background: var(--jb-red-soft);
+  color: var(--jb-red);
+}
+
+.jb-app .jb-chip--own {
+  background: var(--jb-fill);
+  color: var(--jb-soft);
+}
+
+.jb-app .jb-jobcard__foot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  color: var(--jb-ghost);
+}
+
+.jb-app .jb-jobcard__sep {
+  color: var(--jb-ghost);
+}
+
+/* «Новая» — маленькая метка свежей вакансии (за последние сутки) */
+.jb-app .jb-jobcard__new {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--jb-green);
+}
+
+.jb-app .jb-jobcard__new::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* закрытая вакансия: всё приглушено, зарплата нейтральная */
+.jb-app .jb-jobcard--closed .jb-jobcard__company,
+.jb-app .jb-jobcard--closed .jb-jobcard__meta {
+  opacity: 0.7;
+}
+
+.jb-app .jb-jobcard--closed .jb-chip--salary {
+  background: var(--jb-fill);
+  color: var(--jb-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* =========================================================
+   Тост — внизу над таб-баром/кнопкой, не ловит клики
+   ========================================================= */
+
+.jb-app .jb-toast-region {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 84px;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.jb-app .jb-toast {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 9px 14px 9px 10px;
+  border-radius: 999px;
+  background: #1d2129;
+  color: #fff;
+  font: 500 13px/18px var(--font-sans);
+  text-align: left;
+  pointer-events: none;
+  /* живёт 2.4 с (store): въезд снизу, затем плавно исчезает */
+  animation:
+    jb-toast-in 0.24s cubic-bezier(0.2, 0.9, 0.25, 1) both,
+    jb-toast-out 0.22s ease 2.15s forwards;
+}
+
+.jb-app .jb-toast__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--jb-green);
+  color: #fff;
+}
+
+.jb-app .jb-toast__text {
+  min-width: 0;
+}
+
+@keyframes jb-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@keyframes jb-toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* =========================================================
+   Фокус с клавиатуры — заливкой, без outline и рамок
+   ========================================================= */
+
+.jb-app button:focus,
+.jb-app a:focus,
+.jb-app [tabindex]:focus {
+  outline: none;
+}
+
+.jb-app .jb-tab:focus-visible {
+  color: var(--jb-text);
+}
+
+.jb-app .jb-btn--primary:focus-visible {
+  background: var(--jb-blue-hover);
+}
+
+.jb-app .jb-btn--secondary:focus-visible {
+  background: #d3e1fc;
+}
+
+.jb-app .jb-btn--ghost:focus-visible {
+  background: var(--jb-fill-2);
+}
+
+.jb-app .jb-btn--danger:focus-visible {
+  background: #f6cfd4;
+}
+
+.jb-app .jb-seg__item:focus-visible:not(.jb-seg__item--on) {
+  background: var(--jb-fill-2);
+  color: var(--jb-text);
+}
+
+.jb-app .jb-link:focus-visible {
+  border-radius: 6px;
+  background: var(--jb-blue-soft);
+}
+
+/* шторка получает фокус программно — без системной рамки */
+.jb-app .jb-sheet:focus {
+  outline: none;
+}
+
+/* =========================================================
+   Зона нажатия не меньше 40px
+   ========================================================= */
+
+.jb-app .jb-btn--sm,
+.jb-app .jb-filter,
+.jb-app button.jb-link {
+  position: relative;
+}
+
+.jb-app .jb-btn--sm::after,
+.jb-app .jb-filter::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.jb-app button.jb-link::after {
+  content: '';
+  position: absolute;
+  inset: -11px -6px;
+}
+
+.jb-app .jb-tab {
+  min-height: 48px;
+}
+
+/* =========================================================
+   Неактивные состояния
+   ========================================================= */
+
+.jb-app .jb-btn:disabled,
+.jb-app .jb-iconbtn:disabled,
+.jb-app .jb-seg__item:disabled,
+.jb-app .jb-filter:disabled {
+  cursor: not-allowed;
+}
+
+.jb-app .jb-iconbtn:disabled {
+  color: var(--jb-ghost);
+  background: transparent;
+}
+
+/* =========================================================
+   Меньше движения — по системной настройке
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .jb-app .jb-toast {
+    animation: jb-toast-out 0.01s linear 2.3s forwards;
+  }
+
+  .jb-app .jb-route,
+  .jb-app .jb-sheet,
+  .jb-app .jb-sheet-backdrop {
+    animation-duration: 0.01s;
+  }
+}

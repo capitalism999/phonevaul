@@ -1,0 +1,282 @@
+/* =====================================================================
+   Типографика по референсу (Review Send): компактная шкала.
+   Подключается последней и задаёт размеры для всего приложения.
+
+   12 — подписи, метки, время          (caption)
+   13 — основной текст, описания       (body)
+   14 — кнопки, значения, строки       (label)
+   16 — шапки экранов, заголовки секций (headline)
+   20 — заголовки экранов              (title)
+   40 / 64 — крупные суммы             (display)
+
+   Моноширинный шрифт — только для адресов, хэшей и сид-слов.
+   Все суммы и числа — обычным шрифтом.
+   ===================================================================== */
+
+/* ---- Базовые классы ---- */
+.t-title {
+  font: 600 20px/26px var(--font-sans);
+  letter-spacing: -0.4px;
+}
+
+.t-body {
+  font: 500 13px/18px var(--font-sans);
+}
+
+.t-label {
+  font: 600 14px/18px var(--font-sans);
+  letter-spacing: -0.2px;
+}
+
+.t-card-title {
+  font: 600 14px/18px var(--font-sans);
+  letter-spacing: -0.2px;
+}
+
+.t-mono,
+.t-mono-tight {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* ---- Шапка вложенных экранов: везде компактная, как на референсе ---- */
+.topbar__title {
+  font: 600 16px/20px var(--font-sans);
+  letter-spacing: -0.32px;
+}
+
+.back-btn {
+  width: 36px;
+  height: 36px;
+}
+
+/* ---- Главная ---- */
+.address-pill {
+  height: 40px;
+}
+
+
+.balance {
+  gap: 4px;
+}
+
+.balance__label {
+  font: 500 13px/18px var(--font-sans);
+  letter-spacing: 0;
+}
+
+.balance__row {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 1.1;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.balance__value {
+  font-size: 40px;
+  letter-spacing: -0.03em;
+}
+
+.balance__currency {
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--c-text-muted);
+}
+
+.balance__row--md .balance__value {
+  font-size: 34px;
+}
+
+.balance__row--sm .balance__value {
+  font-size: 28px;
+}
+
+.balance__row--md .balance__currency,
+.balance__row--sm .balance__currency {
+  font-size: 14px;
+}
+
+.action {
+  height: 72px;
+}
+
+.action .t-label {
+  font-size: 13px;
+}
+
+.action img {
+  width: 22px;
+  height: 22px;
+}
+
+.limit__label {
+  font: 500 13px/18px var(--font-sans);
+  letter-spacing: 0;
+}
+
+.limit__row .t-mono {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.history__title {
+  font: 600 16px/20px var(--font-sans);
+  letter-spacing: -0.32px;
+}
+
+.history__all {
+  font: 600 13px/18px var(--font-sans);
+  letter-spacing: 0;
+}
+
+/* Строка операции */
+.tx__title {
+  font: 600 14px/18px var(--font-sans);
+  letter-spacing: -0.2px;
+}
+
+.tx__sub {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.tx__when {
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.tx__amount {
+  font: 600 14px/18px var(--font-sans);
+  letter-spacing: -0.2px;
+}
+
+.tx__cur {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.tx__text,
+.tx__side {
+  gap: 2px;
+}
+
+/* ---- История и операция ---- */
+.filter {
+  font-size: 13px;
+}
+
+.day-group__title {
+  font: 600 12px/16px var(--font-sans);
+  letter-spacing: 0;
+}
+
+.tx-hero__title {
+  font: 500 13px/18px var(--font-sans);
+  letter-spacing: 0;
+}
+
+.tx-hero__amount {
+  font: 500 40px/44px var(--font-sans);
+  letter-spacing: -0.03em;
+}
+
+.tx-hero__cur {
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--c-text-muted);
+}
+
+.status-chip {
+  font-size: 12px;
+}
+
+.detail-row {
+  min-height: 44px;
+}
+
+.detail-row__label,
+.detail-row__value {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.detail-row__value.t-mono-tight {
+  font-size: 13px;
+}
+
+/* ---- Получить ---- */
+.address-full {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* ---- Формы, перевод, покупка, результат ---- */
+.field__label {
+  font: 500 12px/16px var(--font-sans);
+  letter-spacing: 0;
+}
+
+.chip,
+.input__action {
+  font-size: 13px;
+}
+
+.result__amount {
+  font: 500 40px/44px var(--font-sans);
+  letter-spacing: -0.03em;
+}
+
+.result__sub {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* ---- Сид-фраза и вход ---- */
+.word-chip,
+.phrase-slot__word,
+.phrase-slot__drop,
+.bank-word {
+  font-size: 13px;
+}
+
+.notice--warning {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.phrase-card__clear {
+  font: 600 13px/18px var(--font-sans);
+  letter-spacing: 0;
+}
+
+.login__logo {
+  width: 56px;
+  height: 56px;
+}
+
+/* ---- Онбординг ---- */
+.onboarding__skip {
+  font: 600 13px/18px var(--font-sans);
+  letter-spacing: 0;
+}
+
+.onboarding__text .t-body {
+  line-height: 18px;
+}
+
+.ob-card__value {
+  font: 500 24px/1.1 var(--font-sans);
+  letter-spacing: -0.03em;
+}
+
+.ob-card__value small {
+  font-size: 13px;
+  color: var(--c-text-muted);
+}
+
+.ob-pill,
+.ob-seed__word {
+  font-size: 13px;
+}

@@ -1,0 +1,414 @@
+/* =====================================================================
+   Shallot 99 — тот же маркет в стилистике олдскульного даркнета:
+   зелёный люминофор на чёрном, моноширинный шрифт, квадратные углы,
+   команды в [скобках], мигающий курсор и скан-линии ЭЛТ-монитора.
+   Плоско: никаких обводок — только заливки и символы.
+   ===================================================================== */
+
+.sh-app--retro {
+  /* иерархия: текст — светлый нейтральный, второстепенное — серо-зелёное,
+     ярко-зелёный люминофор — только акценты (заголовки, цены, кнопки, активное) */
+  --sh-bg: #050605;
+  --sh-sunken: #000;
+  --sh-surface: #111411;
+  --sh-surface-2: #1a1f1a;
+  --sh-surface-3: #252b25;
+  --sh-tabbar: #0b0d0b;
+  --sh-text: #dde8de;
+  --sh-soft: #b8c7ba;
+  --sh-muted: #7d9182;
+  --sh-ghost: #5b6d5f;
+  --sh-lime: #3dff6e;
+  --sh-lime-hover: #8dffa8;
+  --sh-lime-bg: #06260f;
+  --sh-lime-bg-2: #0a3416;
+  --sh-amber: #ffb000;
+  --sh-amber-bg: #1c1300;
+  --sh-amber-text: #ffcf66;
+  --sh-red: #ff4040;
+  --sh-red-soft: #ff7070;
+  --sh-red-bg: #260404;
+  --sh-red-muted: #ffb3b3;
+  --sh-backdrop: rgba(0, 0, 0, 0.8);
+
+  --font-sans: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  caret-color: var(--sh-lime);
+}
+
+/* всё квадратное */
+.sh-app--retro *,
+.sh-app--retro *::before,
+.sh-app--retro *::after {
+  border-radius: 0 !important;
+}
+
+/* скан-линии и лёгкая виньетка ЭЛТ поверх всего экрана */
+.sh-app--retro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.14) 2px 3px),
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+.sh-app--retro ::selection {
+  background: var(--sh-lime);
+  color: #000;
+}
+
+/* ---------- Типографика ---------- */
+.sh-app--retro .sh-title,
+.sh-app--retro .sh-header__title,
+.sh-app--retro .sh-entry__title,
+.sh-app--retro .sh-subtitle,
+.sh-app--retro .sh-section__title,
+.sh-app--retro .sh-sheet__title,
+.sh-app--retro .sh-logo-text {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sh-lime);
+  text-shadow: 0 0 8px rgba(61, 255, 110, 0.4);
+}
+
+/* подписи разделов — тише заголовков экрана */
+.sh-app--retro .sh-section__title,
+.sh-app--retro .sh-subtitle {
+  color: var(--sh-muted);
+  text-shadow: none;
+}
+
+/* имена в списках и карточках — светлые, не зелёные */
+.sh-app--retro .sh-listrow__title,
+.sh-app--retro .sh-tile__name,
+.sh-app--retro .sh-review__author,
+.sh-app--retro .sh-option__title {
+  color: var(--sh-text);
+}
+
+.sh-app--retro .sh-header__title::before {
+  content: '~/';
+  color: var(--sh-muted);
+}
+
+/* мигающий курсор */
+.sh-app--retro .sh-header__title::after,
+.sh-app--retro .sh-entry__title::after,
+.sh-app--retro .sh-logo-text::after {
+  content: '_';
+  margin-left: 2px;
+  animation: sh-retro-blink 1s steps(1) infinite;
+}
+
+@keyframes sh-retro-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.sh-app--retro .sh-section__title::before,
+.sh-app--retro .sh-subtitle::before {
+  content: '// ';
+  color: var(--sh-ghost);
+}
+
+.sh-app--retro .sh-text,
+.sh-app--retro .sh-small,
+.sh-app--retro .sh-entry__lead {
+  font-family: var(--font-mono);
+}
+
+.sh-app--retro .sh-link,
+.sh-app--retro .sh-linkbtn,
+.sh-app--retro .sh-crumb {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sh-app--retro .sh-ascii {
+  margin: 0;
+  font: 400 13px/1.2 var(--font-mono);
+  color: var(--sh-lime);
+  text-align: left;
+  white-space: pre;
+}
+
+/* ---------- Кнопки: [ КОМАНДА ] ---------- */
+.sh-app--retro .sh-btn {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-shadow: none;
+}
+
+.sh-app--retro .sh-btn::before {
+  content: '[\00a0';
+}
+
+.sh-app--retro .sh-btn::after {
+  content: '\00a0]';
+}
+
+.sh-app--retro .sh-btn--primary {
+  background: var(--sh-lime);
+  color: #000;
+}
+
+.sh-app--retro .sh-btn--primary:hover:not(:disabled) {
+  background: var(--sh-lime-hover);
+}
+
+.sh-app--retro .sh-btn--primary:disabled {
+  background: var(--sh-surface-2);
+  color: var(--sh-ghost);
+}
+
+.sh-app--retro .sh-btn--secondary,
+.sh-app--retro .sh-btn--ghost {
+  background: var(--sh-surface-2);
+  color: var(--sh-lime);
+}
+
+.sh-app--retro .sh-btn--danger {
+  background: var(--sh-red);
+  color: #000;
+}
+
+.sh-app--retro .sh-btn--danger-soft {
+  background: var(--sh-red-bg);
+  color: var(--sh-red);
+}
+
+/* ---------- Категории: [Оружие] ---------- */
+.sh-app--retro .sh-chip {
+  background: transparent;
+  color: var(--sh-muted);
+  font-family: var(--font-mono);
+  padding: 0 6px;
+}
+
+.sh-app--retro .sh-chip::before {
+  content: '[';
+}
+
+.sh-app--retro .sh-chip::after {
+  content: ']';
+}
+
+.sh-app--retro .sh-chip:hover {
+  background: var(--sh-surface);
+  color: var(--sh-accent, var(--sh-lime));
+}
+
+.sh-app--retro .sh-chips .sh-chip.sh-chip--active[class],
+.sh-app--retro .sh-chips .sh-chip.sh-chip--active[class]:hover {
+  /* фон — цвет магазина (inline), по умолчанию — люминофор */
+  background: var(--sh-lime);
+  color: #000 !important;
+  text-shadow: none;
+}
+
+.sh-app--retro .sh-chips {
+  gap: 2px;
+}
+
+/* ---------- Поля ввода ---------- */
+.sh-app--retro .sh-input,
+.sh-app--retro .sh-textarea,
+.sh-app--retro .sh-search,
+.sh-app--retro .sh-composer__input {
+  /* поле заметно светлее фона экрана, при фокусе — ещё светлее */
+  background: var(--sh-surface-2);
+  color: var(--sh-lime);
+  font-family: var(--font-mono);
+}
+
+.sh-app--retro .sh-input:focus,
+.sh-app--retro .sh-textarea:focus,
+.sh-app--retro .sh-search:focus-within,
+.sh-app--retro .sh-composer__input:focus {
+  background: var(--sh-surface-3);
+}
+
+.sh-app--retro .sh-input::placeholder,
+.sh-app--retro .sh-textarea::placeholder,
+.sh-app--retro .sh-search__input::placeholder,
+.sh-app--retro .sh-composer__input::placeholder {
+  color: var(--sh-ghost);
+}
+
+.sh-app--retro .sh-field__label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sh-app--retro .sh-field__label::before {
+  content: '> ';
+  color: var(--sh-ghost);
+}
+
+/* ---------- Таб-бар: текстовое меню ---------- */
+.sh-app--retro .sh-tabbar {
+  background: var(--sh-tabbar);
+}
+
+.sh-app--retro .sh-tab {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--sh-muted);
+}
+
+.sh-app--retro .sh-tab__icon svg {
+  stroke-width: 1.4;
+}
+
+.sh-app--retro .sh-tab--active {
+  color: var(--sh-lime);
+}
+
+.sh-app--retro .sh-tab--active .sh-tab__icon {
+  background: var(--sh-lime);
+  color: #000;
+}
+
+.sh-app--retro .sh-tab__badge {
+  background: var(--sh-red);
+}
+
+/* ---------- Карточки, плитки, строки ---------- */
+.sh-app--retro .sh-tile,
+.sh-app--retro .sh-card,
+.sh-app--retro .sh-listrow--card,
+.sh-app--retro .sh-review,
+.sh-app--retro .sh-rows,
+.sh-app--retro .sh-order-card,
+.sh-app--retro .sh-empty-card,
+.sh-app--retro .sh-profile,
+.sh-app--retro .sh-option,
+.sh-app--retro .sh-notice {
+  background: var(--sh-surface);
+}
+
+.sh-app--retro .sh-tile:hover,
+.sh-app--retro .sh-listrow--card:hover {
+  background: var(--sh-surface-2);
+}
+
+.sh-app--retro .sh-tile__img,
+.sh-app--retro .sh-product__img,
+.sh-app--retro .sh-thumb {
+  background: var(--sh-sunken);
+}
+
+.sh-app--retro .sh-avatar {
+  background: var(--sh-surface-2);
+  color: var(--sh-lime);
+}
+
+.sh-app--retro .sh-badge,
+.sh-app--retro .sh-pill--lime {
+  background: var(--sh-lime);
+  color: #000;
+  text-shadow: none;
+}
+
+.sh-app--retro .sh-pill--muted {
+  background: var(--sh-surface-2);
+  color: var(--sh-muted);
+}
+
+/* обложка «Тихой гавани»: название контуром люминофора */
+.sh-app--retro .sh-cover--title {
+  background: #000;
+}
+
+.sh-app--retro .sh-cover__title {
+  color: #031a09;
+  -webkit-text-stroke: 1.5px var(--sh-lime);
+  text-shadow: 0 0 12px rgba(61, 255, 110, 0.45);
+}
+
+.sh-app--retro .sh-iconbtn--float {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* ---------- Чат ---------- */
+.sh-app--retro .sh-bubble {
+  background: var(--sh-surface);
+  font-family: var(--font-mono);
+}
+
+.sh-app--retro .sh-bubble--mine {
+  background: var(--sh-lime-bg-2);
+}
+
+/* ---------- Шторки, баннер, переключатели ---------- */
+.sh-app--retro .sh-sheet {
+  background: var(--sh-surface);
+}
+
+.sh-app--retro .sh-sheet__grip {
+  background: var(--sh-ghost);
+}
+
+.sh-app--retro .sh-banner {
+  background: var(--sh-surface-2);
+  font-family: var(--font-mono);
+}
+
+.sh-app--retro .sh-banner__ascii {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  color: var(--sh-lime);
+  font: 600 12px/1 var(--font-mono);
+}
+
+.sh-app--retro .sh-toggle {
+  background: var(--sh-surface-3);
+}
+
+.sh-app--retro .sh-toggle--on {
+  background: var(--sh-lime);
+}
+
+.sh-app--retro .sh-toggle__knob {
+  background: #000;
+}
+
+.sh-app--retro .sh-stars__on,
+.sh-app--retro .sh-rating__star {
+  color: var(--sh-amber);
+}
+
+.sh-app--retro .sh-bars__fill {
+  background: var(--sh-lime);
+}
+
+.sh-app--retro .sh-bars__track {
+  background: var(--sh-surface-2);
+}
+
+.sh-app--retro .sh-amount,
+.sh-app--retro .sh-price,
+.sh-app--retro .sh-mono {
+  font-family: var(--font-mono);
+}
+
+/* внутри магазина акцент — цвет магазина (--sh-accent задаётся на экране) */
+.sh-app--retro .sh-screen[style*='--sh-accent'] .sh-title {
+  color: var(--sh-accent);
+  text-shadow: none;
+}
